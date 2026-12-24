@@ -1,7 +1,7 @@
-# GitHubCopilot
-Git Hub Copilot Training - Aishwariya Niku -+ 91 9768264140
+
+
 # GitHub Copilot: Complete Training
- 
+ Git Hub Copilot Training - Aishwariya Niku -+ 91 9768264140
 A hands-on course that takes developers from first suggestion to agent-driven workflows.
  
 > Plans, features and IDE support change often. Facts here were checked in December 2026. Confirm them in the [GitHub Copilot docs](https://docs.github.com/en/copilot) before each session.
