@@ -19,7 +19,7 @@
         </div>
         <div class="brand-text">
           <h1>GitHub Copilot Prompt Studio</h1>
-          <p class="subtitle">Curated prompts for SQL, .NET Web API, Angular &amp; Software Engineering</p>
+          <p class="subtitle">Curated prompts for SQL, PostgreSQL, .NET Web API, Angular &amp; Software Engineering</p>
         </div>
       </div>
 
@@ -58,6 +58,9 @@
           </button>
           <button type="button" class="tab tab-dotnet" data-category="Dotnet Web API" role="tab" aria-selected="false">
             <span class="dot dot-dotnet"></span><span>.NET Web API</span><span class="tab-count" id="countDotnet">0</span>
+          </button>
+          <button type="button" class="tab tab-postgresql" data-category="PostgreSQL" role="tab" aria-selected="false">
+            <span class="dot dot-postgresql"></span><span>PostgreSQL</span><span class="tab-count" id="countPostgresql">0</span>
           </button>
           <button type="button" class="tab tab-angular" data-category="Angular" role="tab" aria-selected="false">
             <span class="dot dot-angular"></span><span>Angular</span><span class="tab-count" id="countAngular">0</span>
@@ -212,6 +215,7 @@
             <select id="fCategory" required>
               <option value="SQL">SQL</option>
               <option value="Dotnet Web API">Dotnet Web API</option>
+              <option value="PostgreSQL">PostgreSQL</option>
               <option value="Angular">Angular</option>
               <option value="Software Engineering">Software Engineering</option>
             </select>

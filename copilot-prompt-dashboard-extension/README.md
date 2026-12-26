@@ -1,9 +1,10 @@
 # GitHub Copilot Prompt Studio (Chrome & Microsoft Edge Extension)
 
-An elegant Manifest V3 browser extension for **Google Chrome** and **Microsoft Edge** featuring **860 curated GitHub Copilot prompts** stored in structured JSON (`data/prompts.json`):
+An elegant Manifest V3 browser extension for **Google Chrome** and **Microsoft Edge** featuring **890 curated GitHub Copilot prompts** stored in structured JSON (`data/prompts.json`):
 
 - **SQL (135 prompts):** 10 core + 50 Stored Procedures + 50 Create Tables + 10 Validation + 15 Inline Chat (`Ctrl+I`)
-- **.NET Web API & Architecture (190 prompts):** 10 core + 100 real-time enterprise prompts + 10 Validation + 15 Inline Chat (`Ctrl+I`) + 25 C# Unit Testing + 30 Daily .NET Architecture (ADRs, HLD/LLD, PR Reviews, STRIDE, FMEA, FinOps, Governance)
+- **.NET Web API & Architecture (200+ prompts):** Core APIs, EF Core/Dapper/PostgreSQL integration, validation, testing, architecture and daily enterprise review prompts
+- **PostgreSQL (10+ prompts):** Schema design, indexing, execution plans, migrations, partitioning, JSONB, RLS, observability and PostgreSQL-specific operations
 - **Angular (135 prompts):** 10 core + 35 RxJS + 35 CRUD + 30 Create Component from API JSON + 10 Validation + 15 Inline Chat (`Ctrl+I`)
 - **Software Engineering (400 prompts):** Imported from `300 ChatGPT Prompts For Software Engineers.xlsx` across all 10 sheets (Frameworks & Libraries, Dev Methodologies + 100 bonus Agile/Lean/DevOps/XP/Hybrid/Future Trends, Troubleshooting, Security, Design Patterns & Architecture, Version Control & Git, Code Reviews, Testing & QA, Cloud & DevOps, Open Source)
 

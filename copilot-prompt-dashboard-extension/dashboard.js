@@ -39,6 +39,7 @@
     countAll: document.getElementById("countAll"),
     countSql: document.getElementById("countSql"),
     countDotnet: document.getElementById("countDotnet"),
+    countPostgresql: document.getElementById("countPostgresql"),
     countAngular: document.getElementById("countAngular"),
     countSwe: document.getElementById("countSwe"),
     searchInput: document.getElementById("searchInput"),
@@ -241,6 +242,7 @@
   function getCategoryClass(category) {
     if (category === "SQL") return "badge-sql";
     if (category === "Dotnet Web API") return "badge-dotnet";
+    if (category === "PostgreSQL") return "badge-postgresql";
     if (category === "Angular") return "badge-angular";
     if (category === "Software Engineering") return "badge-swe";
     return "badge-mode";
@@ -314,6 +316,7 @@
     el.countAll.textContent = prompts.length;
     el.countSql.textContent = prompts.filter((p) => p.category === "SQL").length;
     el.countDotnet.textContent = prompts.filter((p) => p.category === "Dotnet Web API").length;
+    el.countPostgresql.textContent = prompts.filter((p) => p.category === "PostgreSQL").length;
     el.countAngular.textContent = prompts.filter((p) => p.category === "Angular").length;
     el.countSwe.textContent = prompts.filter((p) => p.category === "Software Engineering").length;
     el.favCountBadge.textContent = prompts.filter((p) => state.favorites.has(p.id)).length;
@@ -602,9 +605,9 @@
   // --- JSON Manager ---
   function buildExportPayload() {
     return {
-      version: "1.8.0",
+      version: "1.9.0",
       exportedAt: new Date().toISOString(),
-      categories: ["SQL", "Dotnet Web API", "Angular", "Software Engineering"],
+      categories: ["SQL", "Dotnet Web API", "PostgreSQL", "Angular", "Software Engineering"],
       prompts: state.allPrompts
     };
   }
@@ -641,7 +644,7 @@
         return;
       }
 
-      const validCategories = new Set(["SQL", "Dotnet Web API", "Angular", "Software Engineering"]);
+      const validCategories = new Set(["SQL", "Dotnet Web API", "PostgreSQL", "Angular", "Software Engineering"]);
       const map = new Map(state.allPrompts.map((p) => [p.id, p]));
       let added = 0;
 

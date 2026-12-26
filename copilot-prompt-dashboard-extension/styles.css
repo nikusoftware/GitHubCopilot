@@ -20,6 +20,8 @@
   --dotnet-soft: rgba(79, 70, 229, 0.1);
   --angular: #e11d48;
   --angular-soft: rgba(225, 29, 72, 0.1);
+  --postgresql: #336791;
+  --postgresql-soft: rgba(51, 103, 145, 0.1);
   --swe: #0284c7;
   --swe-soft: rgba(2, 132, 199, 0.1);
 
@@ -314,6 +316,7 @@ body.mode-tab .app-shell {
 }
 .dot-sql { background: var(--sql); }
 .dot-dotnet { background: var(--dotnet); }
+.dot-postgresql { background: var(--postgresql); }
 .dot-angular { background: var(--angular); }
 .dot-swe { background: var(--swe); }
 
@@ -523,6 +526,7 @@ body.mode-tab .app-shell {
 }
 .badge-sql { background: var(--sql-soft); color: var(--sql); }
 .badge-dotnet { background: var(--dotnet-soft); color: var(--dotnet); }
+.badge-postgresql { background: var(--postgresql-soft); color: var(--postgresql); }
 .badge-angular { background: var(--angular-soft); color: var(--angular); }
 .badge-swe { background: var(--swe-soft); color: var(--swe); }
 .badge-mode { background: var(--bg-subtle); color: var(--text-secondary); }
