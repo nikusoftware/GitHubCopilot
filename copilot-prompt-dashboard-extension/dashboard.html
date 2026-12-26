@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Copilot Prompt Studio — SQL, .NET Web API &amp; Angular</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 4.9L19 9.8l-5.1 1.9L12 16.6l-1.9-4.9L5 9.8l5.1-1.9L12 3z" />
+            <path d="M5 19l1-2.5L8.5 15.5 6 14.5 5 12l-1 2.5L1.5 15.5 4 16.5 5 19z" opacity="0.85" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>GitHub Copilot Prompt Studio</h1>
+          <p class="subtitle">Curated prompts for SQL, .NET Web API, Angular &amp; Software Engineering</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" id="newPromptBtn" title="Create a new prompt">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span>New Prompt</span>
+        </button>
+        <button type="button" class="btn btn-ghost" id="jsonManagerBtn" title="View, Export or Import JSON">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>
+          <span>JSON</span>
+        </button>
+        <button type="button" class="btn-icon" id="openSidePanelBtn" title="Open in Side Panel (Chrome / Edge)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+        </button>
+        <button type="button" class="btn-icon" id="openFullTabBtn" title="Open Full Dashboard Tab">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14L21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </button>
+        <button type="button" class="btn-icon" id="themeToggleBtn" title="Toggle Dark / Light Theme" aria-label="Toggle theme">
+          <svg id="themeIconMoon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="themeIconSun" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Filter & Search Bar -->
+    <section class="toolbar" aria-label="Prompt filters">
+      <div class="toolbar-row toolbar-row-top">
+        <!-- Category Tabs -->
+        <div class="category-tabs" id="categoryTabs" role="tablist">
+          <button type="button" class="tab active" data-category="All" role="tab" aria-selected="true">
+            <span>All</span><span class="tab-count" id="countAll">0</span>
+          </button>
+          <button type="button" class="tab tab-sql" data-category="SQL" role="tab" aria-selected="false">
+            <span class="dot dot-sql"></span><span>SQL</span><span class="tab-count" id="countSql">0</span>
+          </button>
+          <button type="button" class="tab tab-dotnet" data-category="Dotnet Web API" role="tab" aria-selected="false">
+            <span class="dot dot-dotnet"></span><span>.NET Web API</span><span class="tab-count" id="countDotnet">0</span>
+          </button>
+          <button type="button" class="tab tab-angular" data-category="Angular" role="tab" aria-selected="false">
+            <span class="dot dot-angular"></span><span>Angular</span><span class="tab-count" id="countAngular">0</span>
+          </button>
+          <button type="button" class="tab tab-swe" data-category="Software Engineering" role="tab" aria-selected="false">
+            <span class="dot dot-swe"></span><span>Software Eng</span><span class="tab-count" id="countSwe">0</span>
+          </button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="search-wrap">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="searchInput" class="search-input" placeholder="Search prompts, tags, EF Core, RxJS... (/)" autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="toolbar-row toolbar-row-bottom">
+        <div class="filter-group">
+          <button type="button" class="chip active" id="curatedToggle" data-state="on" title="Show curated prompts">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3L22 9.2l-5 4.8 1.2 6.9L12 17.6 5.8 20.9 7 14 2 9.2l7.1-.9L12 2z"/></svg>
+            <span>Curated</span>
+          </button>
+          <button type="button" class="chip" id="featuredToggle" title="Show top featured prompts only">
+            <span>Top Picks</span>
+          </button>
+          <button type="button" class="chip chip-architect" id="architectToggle" title="Daily .NET Architect picks (ADRs, HLD/LLD, PR Review, Threat Models, Scaling)">
+            <span>⚡ Architect Daily</span>
+          </button>
+          <button type="button" class="chip" id="recentToggle" title="Show recently copied prompts">
+            <span>Recent</span>
+            <span class="mini-badge" id="recentCountBadge">0</span>
+          </button>
+          <button type="button" class="chip" id="favoritesToggle" title="Show bookmarked favorites only">
+            <span>Favorites</span>
+            <span class="mini-badge" id="favCountBadge">0</span>
+          </button>
+          <button type="button" class="chip" id="customToggle" title="Show my custom prompts only">
+            <span>My Custom</span>
+          </button>
+        </div>
+
+        <div class="filter-selects">
+          <select id="tagFilter" class="select-control" aria-label="Filter by topic">
+            <option value="All">Topic: All</option>
+          </select>
+          <select id="modeFilter" class="select-control" aria-label="Filter by Copilot mode">
+            <option value="All">Mode: All</option>
+            <option value="Chat">Copilot Chat</option>
+            <option value="Edit">Copilot Edit</option>
+            <option value="Agent">Copilot Agent</option>
+            <option value="Inline">Inline Chat</option>
+          </select>
+          <button type="button" class="btn-link hidden" id="clearFiltersBtn">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status Strip -->
+    <div class="status-strip">
+      <div id="resultsSummary" class="results-summary">Loading curated prompts...</div>
+      <div class="hint-text">Click <strong>Copy</strong> to paste directly into GitHub Copilot, or <strong>Customize</strong> to fill placeholders.</div>
+    </div>
+
+    <!-- Prompt Cards Grid -->
+    <main class="content-area">
+      <div id="promptsGrid" class="prompts-grid" aria-live="polite"></div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">✦</div>
+        <h3>No matching prompts found</h3>
+        <p>Try clearing your search term, switching categories, or creating a custom prompt.</p>
+        <button type="button" class="btn btn-primary" id="emptyResetBtn">Reset All Filters</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal 1: Preview & Customize Placeholders -->
+  <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <div class="modal-badges" id="detailBadges"></div>
+          <h2 id="detailTitle">Prompt Title</h2>
+          <p id="detailDescription" class="modal-desc"></p>
+        </div>
+        <button type="button" class="btn-icon modal-close" data-close="detailModal" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="variablesSection" class="variables-section hidden">
+          <div class="section-label">
+            <span>Quick-Fill Placeholders</span>
+            <button type="button" class="btn-link" id="clearVariablesBtn">Clear inputs</button>
+          </div>
+          <div id="variablesGrid" class="variables-grid"></div>
+        </div>
+
+        <div class="section-label">
+          <span>Ready-to-Paste GitHub Copilot Prompt</span>
+          <div class="preview-controls">
+            <label class="context-toggle" title="Prepend enterprise .NET 8/9 + SQL + Angular + AWS stack context">
+              <input type="checkbox" id="includeContextToggle" />
+              <span>+ .NET / AWS Context</span>
+            </label>
+            <span class="char-count" id="detailCharCount"></span>
+          </div>
+        </div>
+        <pre id="detailPromptPreview" class="prompt-full-preview"></pre>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-footer-left">
+          <button type="button" class="btn btn-ghost" id="detailFavBtn">Favorite</button>
+          <button type="button" class="btn btn-ghost hidden" id="detailEditBtn">Edit</button>
+          <button type="button" class="btn btn-danger-ghost hidden" id="detailDeleteBtn">Delete</button>
+        </div>
+        <div class="modal-footer-right">
+          <button type="button" class="btn btn-ghost" data-close="detailModal">Close</button>
+          <button type="button" class="btn btn-primary" id="detailCopyBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copy Prompt</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Create / Edit Prompt -->
+  <div id="editorModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="editorTitle">New Copilot Prompt</h2>
+          <p class="modal-desc">Saved locally in your extension storage and included in JSON exports.</p>
+        </div>
+        <button type="button" class="btn-icon modal-close" data-close="editorModal" aria-label="Close">✕</button>
+      </div>
+
+      <form id="promptForm" class="modal-body form-stack">
+        <input type="hidden" id="editPromptId" />
+
+        <div class="form-row">
+          <label class="field">
+            <span>Title *</span>
+            <input type="text" id="fTitle" required placeholder="e.g., Optimize EF Core Bulk Insert" />
+          </label>
+        </div>
+
+        <div class="form-row form-row-3">
+          <label class="field">
+            <span>Category *</span>
+            <select id="fCategory" required>
+              <option value="SQL">SQL</option>
+              <option value="Dotnet Web API">Dotnet Web API</option>
+              <option value="Angular">Angular</option>
+              <option value="Software Engineering">Software Engineering</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Copilot Mode</span>
+            <select id="fMode">
+              <option value="Chat">Chat</option>
+              <option value="Edit">Edit</option>
+              <option value="Agent">Agent</option>
+              <option value="Inline">Inline</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Level</span>
+            <select id="fDifficulty">
+              <option value="Essential">Essential</option>
+              <option value="Advanced">Advanced</option>
+              <option value="Architect">Architect</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row form-row-2">
+          <label class="field">
+            <span>Topic / Subcategory</span>
+            <input type="text" id="fSubcategory" placeholder="e.g., Performance, Security, Testing" />
+          </label>
+          <label class="field">
+            <span>Tags (comma-separated)</span>
+            <input type="text" id="fTags" placeholder="e.g., EF Core, Async, Optimization" />
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label class="field">
+            <span>Short Description *</span>
+            <input type="text" id="fDescription" required placeholder="One-line summary of what this prompt helps Copilot do" />
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label class="field">
+            <span>Prompt Template * <small>(use [PLACEHOLDER_NAME] for quick-fill inputs)</small></span>
+            <textarea id="fPrompt" rows="7" required placeholder="Act as a Senior .NET Architect. Review [CLASS_NAME] and..."></textarea>
+          </label>
+        </div>
+
+        <div class="form-row checkbox-row">
+          <label class="inline-check">
+            <input type="checkbox" id="fCurated" checked />
+            <span>Mark as Curated</span>
+          </label>
+          <label class="inline-check">
+            <input type="checkbox" id="fFeatured" />
+            <span>Mark as Top Pick</span>
+          </label>
+        </div>
+
+        <div class="modal-footer modal-footer-inline">
+          <button type="button" class="btn btn-ghost" data-close="editorModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="savePromptBtn">Save Prompt</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: JSON Library Manager -->
+  <div id="jsonModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="jsonModalTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <h2 id="jsonModalTitle">JSON Prompt Library</h2>
+          <p class="modal-desc">All curated and custom prompts are stored in clean JSON format for easy backup, sharing, and Git versioning.</p>
+        </div>
+        <button type="button" class="btn-icon modal-close" data-close="jsonModal" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="json-actions-bar">
+          <button type="button" class="btn btn-primary" id="exportJsonBtn">Download prompts.json</button>
+          <button type="button" class="btn btn-ghost" id="copyJsonBtn">Copy Full JSON</button>
+          <label class="btn btn-ghost file-upload-btn">
+            <span>Import JSON File</span>
+            <input type="file" id="importJsonInput" accept="application/json,.json" class="hidden" />
+          </label>
+          <button type="button" class="btn btn-danger-ghost" id="resetDefaultsBtn">Reset Curated Defaults</button>
+        </div>
+        <div class="section-label">
+          <span>Live JSON Snapshot</span>
+          <span class="char-count" id="jsonStatsLabel"></span>
+        </div>
+        <pre id="jsonPreviewArea" class="prompt-full-preview json-preview"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
