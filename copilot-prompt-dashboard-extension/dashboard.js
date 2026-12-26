@@ -605,7 +605,7 @@
   // --- JSON Manager ---
   function buildExportPayload() {
     return {
-      version: "1.9.0",
+      version: "1.10.0",
       exportedAt: new Date().toISOString(),
       categories: ["SQL", "Dotnet Web API", "PostgreSQL", "Angular", "Software Engineering"],
       prompts: state.allPrompts

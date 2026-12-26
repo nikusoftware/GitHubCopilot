@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "GitHub Copilot Prompt Studio — SQL, .NET, Angular & SWE",
   "short_name": "Copilot Prompts",
-  "version": "1.9.0",
-  "description": "Elegant GitHub Copilot prompt dashboard for Chrome & Edge with 890 curated prompts for SQL, PostgreSQL, .NET Web API & Architecture, Angular, and Software Engineering.",
+  "version": "1.10.0",
+  "description": "Elegant GitHub Copilot prompt dashboard for Chrome & Edge with 990 curated prompts for SQL, PostgreSQL, .NET Web API & Architecture, Angular, and Software Engineering.",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
